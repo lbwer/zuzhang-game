@@ -1,6 +1,8 @@
 name: Fetch game file
 
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +17,6 @@ jobs:
         run: |
           curl -sSL -A "Mozilla/5.0" "https://aka.doubaocdn.com/s/BLeVNNleA5" -o index.html
           ls -lh index.html
-          head -c 60 index.html
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
